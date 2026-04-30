@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Todo App</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="app-header">
+        <h1>Todo Manager</h1>
+        <p class="subtitle">Powered by your Node/Express backend</p>
+      </header>
+
+      <main class="app-main">
+        <section class="card form-card">
+          <h2 id="form-title">Add Todo</h2>
+          <form id="todo-form">
+            <input type="hidden" id="todo-id" />
+
+            <div class="field">
+              <label for="title">Title</label>
+              <input
+                type="text"
+                id="title"
+                placeholder="Enter todo title"
+                required
+              />
+            </div>
+
+            <div class="field">
+              <label for="description">Description</label>
+              <textarea
+                id="description"
+                rows="3"
+                placeholder="Enter todo description"
+                required
+              ></textarea>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn primary" id="save-btn">
+                Save
+              </button>
+              <button type="button" class="btn ghost" id="cancel-edit-btn">
+                Cancel
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <section class="card list-card">
+          <header class="list-header">
+            <h2>Todos</h2>
+            <button class="btn small" id="refresh-btn">Refresh</button>
+          </header>
+
+          <div id="status" class="status"></div>
+
+          <ul id="todo-list" class="todo-list"></ul>
+        </section>
+      </main>
+    </div>
+
+    <script src="./app.js" type="module"></script>
+  </body>
+  </html>
+
